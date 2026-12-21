@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>STAHFLIX - Ton cinéma en ligne</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101010;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #080808;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      color: #e50914;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px;
+    }
+    .hero {
+      padding: 65px 25px;
+      background: linear-gradient(90deg,#190000,#262020);
+    }
+    .hero h1 { font-size: 38px; }
+    .hero p { color: #ccc; }
+    .search {
+      padding: 12px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 15px;
+    }
+    main { padding: 25px; }
+    .films {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap: 15px;
+    }
+    .film {
+      background: #222;
+      padding: 12px;
+      border-radius: 9px;
+    }
+    .poster {
+      height: 175px;
+      background: #383838;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      border-radius: 6px;
+    }
+    .film h3 { font-size: 16px; }
+    .film p { color: #bbb; font-size: 13px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">STAHFLIX</div>
+    <nav>
+      <a href="#films">Films</a>
+      <a href="#series">Séries</a>
+      <a href="#dessins">Dessins animés</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bienvenue sur STAHFLIX</h1>
+    <p>Ton cinéma en ligne, partout et à tout moment.</p>
+    <input class="search" id="search"
+      placeholder="Rechercher un film..."
+      oninput="chercher()">
+  </section>
+
+  <main>
+    <h2 id="films">Nos films</h2>
+    <div class="films" id="catalogue">
+      <article class="film">
+        <div class="poster">🎬</div>
+        <h3>Film exemple</h3>
+        <p>Un film bientôt disponible.</p>
+      </article>
+      <article class="film" id="series">
+        <div class="poster">📺</div>
+        <h3>Série exemple</h3>
+        <p>Une série bientôt disponible.</p>
+      </article>
+      <article class="film" id="dessins">
+        <div class="poster">🎨</div>
+        <h3>Dessin animé</h3>
+        <p>Un dessin animé bientôt disponible.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>© 2026 STAHFLIX - Tous droits réservés</footer>
+
+  <script>
+    function chercher() {
+      const mot = document.getElementById('search')
+        .value.toLowerCase();
+      document.querySelectorAll('.film').forEach(film => {
+        film.style.display =
+          film.innerText.toLowerCase().includes(mot)
+          ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
